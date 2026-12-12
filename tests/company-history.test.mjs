@@ -408,7 +408,7 @@ for (const bad of ['abc', '0', '--silence-window=-5', '9007199254740993', '9'.re
     ok(`--silence-window rejects "${bad}" with exit 1`, false);
   } catch (e) {
     ok(`--silence-window rejects "${bad}" with exit 1`,
-      e.status === 1 && /positive integer/.test(String(e.stderr)));
+      e.status === 1 && /positive whole number of days no larger than 9007199254740991/.test(String(e.stderr)));
   }
 }
 

@@ -188,7 +188,7 @@ function parseArgs(argv) {
   const silenceWindowArg = flagValue(args, '--silence-window');
   if (silenceWindowArg !== undefined
     && (!/^[1-9]\d*$/.test(silenceWindowArg) || !Number.isSafeInteger(Number(silenceWindowArg)))) {
-    console.error(`Error: --silence-window expects a positive integer number of days, got "${silenceWindowArg}"`);
+    console.error(`Error: --silence-window expects a positive whole number of days no larger than ${Number.MAX_SAFE_INTEGER}, got "${silenceWindowArg}"`);
     console.error(USAGE);
     process.exit(1);
   }

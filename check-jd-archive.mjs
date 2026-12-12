@@ -77,7 +77,7 @@
  * Issue #2789 — github.com/santifer/career-ops
  */
 
-import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync, statSync } from 'fs';
+import { readFileSync, readdirSync, existsSync, mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'fs';
 import { join, dirname, basename, relative, isAbsolute } from 'path';
 import { tmpdir } from 'os';
 import { fileURLToPath } from 'url';
@@ -1342,9 +1342,16 @@ if (isMainModule(import.meta.url)) {
     }
   }
 
-  if (reportsDirArg && !statSync(reportsDirArg, { throwIfNoEntry: false })?.isDirectory()) {
-    console.error(`check-jd-archive: --reports-dir is not a directory: ${reportsDirArg}`);
-    process.exit(2);
+  if (reportsDirArg) {
+    try {
+      readdirSync(reportsDirArg);
+    } catch (error) {
+      const message = error.code === 'ENOTDIR'
+        ? `--reports-dir is not a directory: ${reportsDirArg}`
+        : `cannot read --reports-dir ${reportsDirArg}: ${error.message}`;
+      console.error(`check-jd-archive: ${message}`);
+      process.exit(2);
+    }
   }
 
   const reportsDir = reportsDirArg || DEFAULT_REPORTS_DIR;
